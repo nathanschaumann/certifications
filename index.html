@@ -57,7 +57,11 @@ h1{margin:0;font:600 clamp(34px,4.4vw,52px)/1.05 var(--serif);letter-spacing:-.0
 .sort{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--muted)}
 .sort select{font:600 13.5px var(--sans);color:var(--ink);padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);cursor:pointer}
 
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(262px,1fr));gap:20px}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}   /* 5 across (Nathan, 2026-12-09) */
+@media (max-width:1180px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:940px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:700px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.grid{grid-template-columns:1fr}}
 .card{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:transform .18s ease,box-shadow .18s ease}
 .card[hidden]{display:none}
 .card:hover{box-shadow:var(--shadow)}
@@ -66,8 +70,9 @@ h1{margin:0;font:600 clamp(34px,4.4vw,52px)/1.05 var(--serif);letter-spacing:-.0
 .thumb .zoom{position:absolute;right:22px;bottom:22px;display:flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;background:rgba(19,28,51,.86);color:#fff;font-size:12.5px;font-weight:600;white-space:nowrap;opacity:0;transform:translateY(4px);transition:opacity .15s,transform .15s}
 .thumb:hover .zoom,.thumb:focus-visible .zoom{opacity:1;transform:none}
 .body{display:flex;flex-direction:column;gap:10px;padding:14px 16px 16px;flex:1}
-.head{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.head h3{margin:0;font:600 22px/1.15 var(--serif)}
+.head{display:flex;flex-direction:column;align-items:flex-start;gap:6px}   /* chip under the language: 5 across leaves no room beside it */
+.head h3{margin:0;font:600 20px/1.15 var(--serif)}
+.grid .skill{padding:3px 8px 3px 6px;font-size:12px;gap:5px}
 .skill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px 4px 8px;border-radius:999px;background:var(--chip-bg);color:var(--chip-ink);font-size:12.5px;font-weight:700;white-space:nowrap}
 .skill.speaking{background:var(--chip-sp-bg);color:var(--chip-sp-ink)}
 .skill.reading{background:var(--chip-rd-bg);color:var(--chip-rd-ink)}
@@ -379,7 +384,8 @@ var state={lang:'all',sort:'strength'};
 var rank={};
 chips.forEach(function(b,i){rank[b.dataset.lang]=i;});
 
-function byStrength(a,b){return (b.dataset.level-a.dataset.level)||b.dataset.tested.localeCompare(a.dataset.tested);}
+// same level: languages A to Z, then newest first (Nathan, 2026-12-09: Armenian, Portuguese, Portuguese, Spanish)
+function byStrength(a,b){return (b.dataset.level-a.dataset.level)||a.dataset.lang.localeCompare(b.dataset.lang)||b.dataset.tested.localeCompare(a.dataset.tested);}
 function byNewest(a,b){return b.dataset.tested.localeCompare(a.dataset.tested)||(b.dataset.level-a.dataset.level);}
 function byLanguage(a,b){return (rank[a.dataset.lang]-rank[b.dataset.lang])||byStrength(a,b);}
 function render(){
